@@ -1,0 +1,35 @@
+rest {
+    pool {
+        start        = 5
+        min          = 3
+        max          = 10
+        spare        = 3
+        uses         = 0
+        lifetime     = 0
+        idle_timeout = 60
+    }
+
+    connect_timeout = 3.0
+    timeout         = 10.0
+
+    authenticate {
+        uri    = "http://api:8000/auth"
+        method = "post"
+        body   = "json"
+        data   = '{"username": "%{User-Name}", "password": "%{User-Password}", "nas_ip": "%{NAS-IP-Address}", "calling_station_id": "%{Calling-Station-Id}"}'
+    }
+
+    authorize {
+        uri    = "http://api:8000/authorize"
+        method = "post"
+        body   = "json"
+        data   = '{"username": "%{User-Name}", "nas_ip": "%{NAS-IP-Address}", "calling_station_id": "%{Calling-Station-Id}"}'
+    }
+
+    accounting {
+        uri    = "http://api:8000/accounting"
+        method = "post"
+        body   = "json"
+        data   = '{"session_id": "%{Acct-Session-Id}", "username": "%{User-Name}", "status_type": "%{Acct-Status-Type}", "nas_ip": "%{NAS-IP-Address}", "calling_station_id": "%{Calling-Station-Id}", "session_time": "%{Acct-Session-Time}", "input_octets": "%{Acct-Input-Octets}", "output_octets": "%{Acct-Output-Octets}", "terminate_cause": "%{Acct-Terminate-Cause}"}'
+    }
+}

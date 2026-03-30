@@ -1,0 +1,38 @@
+server default {
+    listen {
+        type   = auth
+        ipaddr = *
+        port   = 1812
+    }
+    listen {
+        type   = acct
+        ipaddr = *
+        port   = 1813
+    }
+    authorize {
+        preprocess
+        auth_log
+        sql
+        if (!control:Auth-Type) {
+            update control {
+                Auth-Type := PAP
+            }
+        }
+    }
+    authenticate {
+        Auth-Type PAP {
+            pap
+        }
+    }
+    post-auth {
+        sql
+        reply_log
+        Post-Auth-Type REJECT {
+            reply_log
+        }
+    }
+    accounting {
+        sql
+        rest
+    }
+}

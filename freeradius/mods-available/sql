@@ -1,0 +1,33 @@
+sql {
+    driver   = "rlm_sql_postgresql"
+    dialect  = "postgresql"
+    server   = "postgres"
+    port     = 5432
+    login    = "nacuser"
+    password = "NacPass2024!"
+    radius_db = "nacdb"
+
+    pool {
+        start        = 5
+        min          = 3
+        max          = 10
+        spare        = 3
+        uses         = 0
+        lifetime     = 0
+        idle_timeout = 60
+    }
+
+    acct_table1       = "radacct"
+    acct_table2       = "radacct"
+    postauth_table    = "radpostauth"
+    authcheck_table   = "radcheck"
+    groupcheck_table  = "radgroupcheck"
+    authreply_table   = "radreply"
+    groupreply_table  = "radgroupreply"
+    usergroup_table   = "radusergroup"
+    nas_table         = "nas"
+
+    delete_stale_sessions = yes
+
+    group_membership_query = "SELECT groupname FROM radusergroup WHERE username = '%{SQL-User-Name}' ORDER BY priority ASC"
+}

@@ -1,0 +1,22 @@
+mab_authorize {
+    update request {
+        User-Name     := "%{tolower:%{Calling-Station-Id}}"
+        User-Password := "%{tolower:%{Calling-Station-Id}}"
+    }
+
+    sql
+
+    if (ok || updated) {
+        update control {
+            Auth-Type := Accept
+        }
+    }
+    else {
+        update control {
+            Auth-Type := Reject
+        }
+        update reply {
+            Reply-Message := "Unknown MAC address - access denied"
+        }
+    }
+}
